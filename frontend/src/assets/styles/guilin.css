@@ -1,0 +1,161 @@
+/* ============================================
+   桂林山水主题 — CSS 变量 & 公用样式
+   ============================================ */
+
+:root {
+  /* ── 品牌色系 ── */
+  --gl-primary:       #2D8B5E;   /* 桂林碧绿 - 主按钮/链接/强调 */
+  --gl-primary-dark:  #1A5C3A;   /* 深墨绿 - hover/active */
+  --gl-primary-light: #4CA878;   /* 浅翠绿 - 次级强调 */
+  --gl-secondary:     #4AA8B5;   /* 漓江蓝 - 辅助色/图标/标签 */
+  --gl-secondary-dark:#358A96;   /* 深漓江蓝 */
+  --gl-accent:        #D4954B;   /* 梯田金 - 收藏/星级/装饰 */
+  --gl-ink:           #3D4F4F;   /* 水墨灰 - 主文字 */
+  --gl-ink-light:     #6B7F7F;   /* 浅水墨灰 - 次要文字 */
+  --gl-ink-lighter:   #9BAFAF;   /* 淡水墨灰 - 占位文字 */
+
+  /* ── 背景色系 ── */
+  --gl-bg-page:       #F5F0E8;   /* 宣纸白 - 页面底色 */
+  --gl-bg-card:       #FAF8F3;   /* 云烟白 - 卡片背景 */
+  --gl-bg-white:      #FFFFFF;
+  --gl-bg-mist:       #F0EDE4;   /* 薄雾色 - hover 背景 */
+  --gl-bg-green:      #E8F5EE;   /* 峰峦翠 - 浅绿背景 */
+  --gl-bg-blue:       #EDF6F8;   /* 漓江浅蓝 */
+  --gl-bg-dark:       #2C3E3A;   /* 深墨绿 - Footer/侧边栏 */
+
+  /* ── 边框阴影 ── */
+  --gl-border:        #E0D8CC;   /* 山水边框 */
+  --gl-border-light:  #EDE8DF;
+  --gl-shadow-sm:     0 2px 8px rgba(45, 139, 94, 0.06);
+  --gl-shadow-md:     0 4px 16px rgba(45, 139, 94, 0.08);
+  --gl-shadow-lg:     0 8px 32px rgba(45, 139, 94, 0.12);
+  --gl-shadow-card:   0 2px 12px rgba(61, 79, 79, 0.06);
+
+  /* ── 圆角 ── */
+  --gl-radius-sm:     6px;
+  --gl-radius-md:     10px;
+  --gl-radius-lg:     16px;
+
+  /* ── 过渡 ── */
+  --gl-transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   动画
+   ============================================ */
+
+/* 云雾飘动 */
+@keyframes mist-drift {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50%      { transform: translateX(20px); opacity: 0.9; }
+}
+
+/* 水波荡漾 */
+@keyframes wave-ripple {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+/* 竹筏漂流 */
+@keyframes raft-float {
+  0%   { transform: translateX(-10px) rotate(-1deg); }
+  50%  { transform: translateX(10px) rotate(1deg); }
+  100% { transform: translateX(-10px) rotate(-1deg); }
+}
+
+/* 山峰浮现 */
+@keyframes peak-rise {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 墨迹晕染 */
+@keyframes ink-spread {
+  0%   { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================
+   装饰性 SVG 工具类
+   ============================================ */
+
+/* 山峰波浪分隔线 (用于 header/footer 过渡) */
+.mountain-divider {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+}
+
+.mountain-divider::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 60px;
+  background:
+    radial-gradient(ellipse 120px 60px at 10% 100%, var(--gl-bg-card) 60%, transparent 61%),
+    radial-gradient(ellipse 100px 50px at 30% 100%, var(--gl-bg-card) 58%, transparent 59%),
+    radial-gradient(ellipse 140px 65px at 55% 100%, var(--gl-bg-card) 62%, transparent 63%),
+    radial-gradient(ellipse 90px 45px at 75% 100%, var(--gl-bg-card) 57%, transparent 58%),
+    radial-gradient(ellipse 110px 55px at 95% 100%, var(--gl-bg-card) 60%, transparent 61%);
+  animation: mist-drift 8s ease-in-out infinite;
+}
+
+/* 水墨笔触分隔线 */
+.ink-divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gl-primary-light) 20%,
+    var(--gl-primary) 50%,
+    var(--gl-primary-light) 80%,
+    transparent 100%
+  );
+  border: none;
+  margin: 24px 0;
+  opacity: 0.5;
+}
+
+/* 民族纹样边框 */
+.zhuang-border {
+  position: relative;
+}
+
+.zhuang-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gl-primary) 0px,
+    var(--gl-primary) 4px,
+    transparent 4px,
+    transparent 8px,
+    var(--gl-accent) 8px,
+    var(--gl-accent) 12px,
+    transparent 12px,
+    transparent 16px
+  );
+  opacity: 0.3;
+}
+
+/* 桂林山水背景纹理 */
+.guilin-bg-texture {
+  position: relative;
+}
+
+.guilin-bg-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(45, 139, 94, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(74, 168, 181, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(212, 149, 75, 0.01) 0%, transparent 60%);
+  pointer-events: none;
+}
