@@ -8,6 +8,14 @@
         <div class="hero-text">
           <h1 class="hero-title">桂林山水甲天下</h1>
           <p class="hero-subtitle">品味桂林，从这里开始。发现地道美食，分享烹饪之乐。</p>
+          <div class="hero-actions">
+            <el-button type="primary" size="large" round @click="$router.push('/publish')">
+              <el-icon><Plus /></el-icon> 发布菜谱
+            </el-button>
+            <el-button type="warning" size="large" round @click="openRecipeGen">
+              🤖 AI 生成菜谱
+            </el-button>
+          </div>
         </div>
         <div class="hero-illustration">
           <svg viewBox="0 0 280 120" class="hero-svg" fill="none">
@@ -140,6 +148,10 @@ function onSortChange() {
   fetchRecipes()
 }
 
+function openRecipeGen() {
+  window.__openRecipeGen?.()
+}
+
 onMounted(() => {
   fetchCategories()
   fetchRecipes()
@@ -197,6 +209,12 @@ onMounted(() => {
 @keyframes raft-float {
   0%, 100% { transform: translateX(0) rotate(-0.5deg); }
   50%      { transform: translateX(8px) rotate(0.5deg); }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 @media (max-width: 640px) {

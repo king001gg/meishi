@@ -101,6 +101,20 @@ CREATE TABLE IF NOT EXISTS `like_record` (
     KEY `idx_recipe_id` (`recipe_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='点赞表';
 
+-- AI 对话历史表
+CREATE TABLE IF NOT EXISTS `chat_history` (
+    `id`         BIGINT      NOT NULL COMMENT '消息ID',
+    `user_id`    BIGINT      DEFAULT NULL COMMENT '用户ID(游客为NULL)',
+    `session_id` VARCHAR(64) NOT NULL COMMENT '会话ID',
+    `role`       VARCHAR(20) NOT NULL COMMENT '角色: user/assistant',
+    `content`    TEXT        NOT NULL COMMENT '消息内容',
+    `msg_type`   VARCHAR(20) DEFAULT 'text' COMMENT '消息类型: text/recipe',
+    `created_at` DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_chat_user_session` (`user_id`, `session_id`),
+    KEY `idx_chat_session` (`session_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI对话历史表';
+
 -- 插入默认管理员 (密码: admin123, BCrypt加密)
 INSERT INTO `user` (`id`, `username`, `password`, `nickname`, `role`) VALUES
 (1, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5Eh', '管理员', 'ADMIN');

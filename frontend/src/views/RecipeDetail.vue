@@ -59,6 +59,13 @@
             >
               编辑
             </el-button>
+            <el-button
+              type="success"
+              @click="openRecipeQA"
+              round
+            >
+              🤖 问 AI
+            </el-button>
           </div>
         </div>
 
@@ -174,6 +181,11 @@ function requireAuth() {
     return false
   }
   return true
+}
+
+function openRecipeQA() {
+  const question = `关于「${recipe.value?.title}」这道菜，`
+  window.__openChat?.(question)
 }
 
 onMounted(fetchDetail)

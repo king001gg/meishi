@@ -4,7 +4,33 @@
       <component :is="Component" />
     </transition>
   </router-view>
+
+  <!-- AI 助手全局组件 -->
+  <ChatFab />
+  <ChatWindow />
+  <RecipeGenDialog v-model:visible="recipeGenVisible" />
 </template>
+
+<script setup>
+import { ref } from 'vue'
+import ChatFab from '@/components/agent/ChatFab.vue'
+import ChatWindow from '@/components/agent/ChatWindow.vue'
+import RecipeGenDialog from '@/components/agent/RecipeGenDialog.vue'
+import { useChatStore } from '@/stores/chat'
+
+const chatStore = useChatStore()
+const recipeGenVisible = ref(false)
+
+// 监听全局事件：打开菜谱生成弹窗
+window.__openRecipeGen = () => { recipeGenVisible.value = true }
+// 监听全局事件：打开聊天（带预置消息）
+window.__openChat = (msg) => {
+  chatStore.open()
+  if (msg) {
+    setTimeout(() => chatStore.sendMessage(msg), 400)
+  }
+}
+</script>
 
 <script setup>
 </script>

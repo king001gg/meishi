@@ -103,6 +103,12 @@
             <version>0.4.20</version>
         </dependency>
 
+        <!-- WebClient (用于 Agent LLM 调用) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
         <!-- Lombok (最新版兼容 Java 25) -->
         <dependency>
             <groupId>org.projectlombok</groupId>

@@ -29,6 +29,22 @@ jwt:
   secret: meishi-jwt-secret-key-2024-please-change-in-production
   expiration: 604800000  # 7 天 (毫秒)
 
+# AI Agent 配置（OpenAI 兼容协议）
+agent:
+  enabled: true
+  api-key: ${AGENT_API_KEY:}
+  base-url: ${AGENT_BASE_URL:https://api.openai.com/v1}
+  model: ${AGENT_MODEL:gpt-4o}
+  max-tokens: 2048
+  temperature: 0.7
+  timeout: 60000
+  max-retries: 2
+  rate-limit:
+    guest-per-minute: 10
+    user-per-minute: 30
+    max-message-length: 2000
+    max-history-turns: 20
+
 # 文件上传
 upload:
   path: ./uploads/

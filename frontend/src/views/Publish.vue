@@ -267,6 +267,34 @@ onMounted(async () => {
     // 拦截器已提示
   }
 
+  // 处理 AI 生成的菜谱草稿
+  if (route.query.ai === '1') {
+    const draft = localStorage.getItem('ai_recipe_draft')
+    if (draft) {
+      try {
+        const data = JSON.parse(draft)
+        form.title = data.title || ''
+        form.description = data.description || ''
+        form.cookingTime = data.cookingTime || null
+        form.difficulty = data.difficulty || 1
+        form.servings = data.servings || 2
+        if (data.steps?.length) {
+          form.steps = data.steps
+        }
+        if (data.aiIngredients?.length) {
+          form.ingredients = data.aiIngredients.map(ing => ({
+            ingredientId: null,
+            amount: ing.amount || '',
+            unit: ing.unit || '',
+            _name: ing.name || '',
+          }))
+        }
+        localStorage.removeItem('ai_recipe_draft')
+        ElMessage.success('AI 生成的菜谱已填充，请完善后发布！')
+      } catch {}
+    }
+  }
+
   if (isEdit.value) {
     fetchEditData()
   }

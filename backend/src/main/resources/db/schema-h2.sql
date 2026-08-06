@@ -96,6 +96,20 @@ CREATE TABLE IF NOT EXISTS `like_record` (
     UNIQUE KEY `uk_like_user_recipe` (`user_id`, `recipe_id`)
 );
 
+-- AI 对话历史表
+CREATE TABLE IF NOT EXISTS `chat_history` (
+    `id`         BIGINT       NOT NULL AUTO_INCREMENT,
+    `user_id`    BIGINT       DEFAULT NULL,
+    `session_id` VARCHAR(64)  NOT NULL,
+    `role`       VARCHAR(20)  NOT NULL,
+    `content`    TEXT         NOT NULL,
+    `msg_type`   VARCHAR(20)  DEFAULT 'text',
+    `created_at` TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_chat_user_session` (`user_id`, `session_id`),
+    KEY `idx_chat_session` (`session_id`)
+);
+
 -- 默认管理员 (密码: admin123, BCrypt)
 INSERT INTO `user` (`id`, `username`, `password`, `nickname`, `role`) VALUES
 (1, 'admin', '$2b$10$USi3/./WeqP/Tv/vsUkva.OvvWKF8GGbiIUTAA01Ya19v7W2Mv6v.', '管理员', 'ADMIN');
