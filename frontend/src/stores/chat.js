@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { streamChat, loadHistory } from '@/api/agent'
+import { streamChat, streamGenerateRecipe, loadHistory } from '@/api/agent'
+import { ElMessage } from 'element-plus'
 
 /**
  * 聊天状态管理
@@ -51,25 +52,44 @@ export const useChatStore = defineStore('chat', () => {
     if (!text.trim() || isStreaming.value) return
 
     error.value = ''
-    // 添加用户消息
-    messages.value.push({ role: 'user', content: text, createdAt: new Date().toISOString() })
 
-    // 准备历史（最近 10 轮）
-    const history = messages.value.slice(-20).map(m => ({
-      role: m.role,
-      content: m.content,
-    }))
+    // 检测 /recipe 命令
+    const isRecipeCmd = text.trim().startsWith('/recipe')
+    const displayText = isRecipeCmd ? '🍳 帮我用这些食材生成一道菜谱：' + text.replace('/recipe', '').trim() : text
+
+    // 添加用户消息
+    messages.value.push({ role: 'user', content: displayText, createdAt: new Date().toISOString() })
 
     isStreaming.value = true
     currentStreamingContent.value = ''
 
-    // 添加占位助手消息
     const assistantMsg = { role: 'assistant', content: '', createdAt: new Date().toISOString(), streaming: true }
     messages.value.push(assistantMsg)
 
+    if (isRecipeCmd) {
+      const ingredients = text.replace('/recipe', '').trim()
+      if (!ingredients) {
+        assistantMsg.content = '请输入食材，例如：/recipe 鸡蛋 西红柿 面粉'
+        assistantMsg.streaming = false
+        isStreaming.value = false
+        return
+      }
+      abortController.value = streamGenerateRecipe(ingredients, '', {
+        onChunk: (c) => { currentStreamingContent.value += c; assistantMsg.content = currentStreamingContent.value },
+        onDone: () => { assistantMsg.streaming = false; isStreaming.value = false; abortController.value = null },
+        onError: (err) => {
+          assistantMsg.content = error.value = '生成失败: ' + (err.message || '未知错误')
+          assistantMsg.streaming = false; isStreaming.value = false; abortController.value = null
+        },
+      })
+      return
+    }
+
+    // 常规聊天
+    const history = messages.value.slice(-20).map(m => ({ role: m.role, content: m.content }))
     abortController.value = streamChat(
       text,
-      history.slice(0, -1), // 不包含当前消息
+      history.slice(0, -1),
       sessionId.value,
       'chat',
       null,

@@ -221,13 +221,6 @@ public class AgentServiceImpl implements AgentService {
                             }
                         })
                         .doOnComplete(() -> {
-                            // 尝试解析 JSON 菜谱
-                            try {
-                                String json = extractJson(fullResponse.toString());
-                                emitter.send(SseEmitter.event().name("recipe").data(json));
-                            } catch (Exception e) {
-                                log.warn("Failed to parse recipe JSON, sending raw");
-                            }
                             try {
                                 emitter.send(SseEmitter.event().name("done").data(""));
                                 emitter.complete();

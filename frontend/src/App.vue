@@ -8,31 +8,25 @@
   <!-- AI 助手全局组件 -->
   <ChatFab />
   <ChatWindow />
-  <RecipeGenDialog v-model:visible="recipeGenVisible" />
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import ChatFab from '@/components/agent/ChatFab.vue'
 import ChatWindow from '@/components/agent/ChatWindow.vue'
-import RecipeGenDialog from '@/components/agent/RecipeGenDialog.vue'
 import { useChatStore } from '@/stores/chat'
 
 const chatStore = useChatStore()
-const recipeGenVisible = ref(false)
 
-// 监听全局事件：打开菜谱生成弹窗
-window.__openRecipeGen = () => { recipeGenVisible.value = true }
-// 监听全局事件：打开聊天（带预置消息）
+// 全局事件：打开聊天（带预置消息）
 window.__openChat = (msg) => {
   chatStore.open()
-  if (msg) {
-    setTimeout(() => chatStore.sendMessage(msg), 400)
-  }
+  if (msg) { setTimeout(() => chatStore.sendMessage(msg), 400) }
 }
-</script>
-
-<script setup>
+// 全局事件：打开菜谱生成 → 在聊天中输入 /recipe 指令
+window.__openRecipeGen = () => {
+  chatStore.open()
+  setTimeout(() => chatStore.sendMessage('/recipe '), 500)
+}
 </script>
 
 <style>
@@ -75,7 +69,6 @@ a {
 }
 
 /* ── 全局 Element Plus 色系覆盖 ── */
-/* 主色 */
 :root {
   --el-color-primary: var(--gl-primary);
   --el-color-primary-light-3: var(--gl-primary-light);
