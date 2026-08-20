@@ -10,7 +10,7 @@
           <!-- 漓江水 -->
           <path d="M2 34 Q10 32 18 34 Q26 36 38 33" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
         </svg>
-        <span class="logo-text">美食分享</span>
+        <span class="logo-text">Delicious</span>
       </router-link>
 
       <!-- 搜索框 -->

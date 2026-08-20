@@ -26,7 +26,7 @@ mybatis-plus:
 
 # JWT 配置
 jwt:
-  secret: meishi-jwt-secret-key-2024-please-change-in-production
+  secret: delicious-jwt-secret-key-2024-please-change-in-production
   expiration: 604800000  # 7 天 (毫秒)
 
 # AI Agent 配置（OpenAI 兼容协议）

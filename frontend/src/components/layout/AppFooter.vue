@@ -21,7 +21,7 @@
               <path d="M4 32 L14 10 L20 22 L28 6 L36 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
               <path d="M2 34 Q10 32 18 34 Q26 36 38 33" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
             </svg>
-            <span>美食分享</span>
+            <span>Delicious</span>
           </div>
           <p>山水之间，寻味桂林</p>
         </div>
@@ -34,7 +34,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© {{ year }} 美食分享 · Made with ❤️ in Guilin</p>
+        <p>© {{ year }} Delicious · Made with ❤️ in Guilin</p>
         <p class="footer-verse">桂林山水甲天下，美食文化传四方</p>
       </div>
     </div>

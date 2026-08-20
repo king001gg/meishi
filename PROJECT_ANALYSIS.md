@@ -1,4 +1,4 @@
-# 美食分享网站（meishi）— 项目结构分析报告
+# Delicious网站（delicious）— 项目结构分析报告
 
 > 分析日期：2026-07-17
 
@@ -6,7 +6,7 @@
 
 ## 1. 项目概览
 
-**meishi**（日语「美食」）是一个**全栈美食菜谱分享社区网站**。用户可以浏览、搜索、发布菜谱，进行点赞和收藏互动；后台管理员可以管理用户、菜谱、分类、食材等数据。前端以「桂林山水」为主题视觉风格。
+**delicious**（日语「美食」）是一个**全栈美食菜谱分享社区网站**。用户可以浏览、搜索、发布菜谱，进行点赞和收藏互动；后台管理员可以管理用户、菜谱、分类、食材等数据。前端以「桂林山水」为主题视觉风格。
 
 | 维度 | 技术选型 |
 |------|----------|
@@ -30,11 +30,11 @@
 ## 2. 完整目录结构
 
 ```
-E:\meishi/
+E:\delicious/
 │
 ├── .idea/                                   # JetBrains IDE 配置 (IntelliJ IDEA 2025.3.3)
 │   ├── .gitignore                           # IDE 忽略规则
-│   ├── meishi.iml                           # 模块定义
+│   ├── delicious.iml                           # 模块定义
 │   ├── misc.xml                             # JDK 配置 (Java 25)
 │   ├── modules.xml                          # 模块注册
 │   ├── workspace.xml                        # 工作区状态
@@ -46,14 +46,14 @@ E:\meishi/
 │   ├── mvnw / mvnw.cmd                      # Maven Wrapper
 │   ├── package-lock.json                    # (残留空文件，可清理)
 │   ├── .mvn/wrapper/maven-wrapper.properties
-│   ├── data/meishi.mv.db                    # H2 数据库文件 (~运行中生成)
+│   ├── data/delicious.mv.db                    # H2 数据库文件 (~运行中生成)
 │   ├── uploads/                             # 用户上传图片
 │   │   ├── 3bba7226f8c946a68617a6ae4c56f9c4.jpg
 │   │   ├── 7cd208ae5f944281a23c553d4920275b.png
 │   │   └── ce2e8b33a2224da2b5cffa90a31284cd.png
 │   │
 │   └── src/main/
-│       ├── java/com/meishi/
+│       ├── java/com/delicious/
 │       │   ├── MeishiApplication.java       # ★ Spring Boot 启动入口
 │       │   ├── common/                      # 通用层
 │       │   │   ├── Result.java              # 统一 API 响应体 {code, msg, data}
@@ -389,12 +389,12 @@ Element Plus 组件内所有主色变量被全局覆盖，实现风格统一。
 
 | 配置项 | 开发 (dev) | 生产 (prod) |
 |--------|-----------|-------------|
-| 数据库 | H2 文件 (`./data/meishi`) | MySQL (`localhost:3306/meishi`) |
+| 数据库 | H2 文件 (`./data/delicious`) | MySQL (`localhost:3306/delicious`) |
 | DDL | 自动执行 `schema-h2.sql` | 手动管理 (`init.sql` 参考) |
 | 数据库用户 | (无) | root/root |
 | SQL 日志 | 控制台输出 (StdOutImpl) | 同左 |
 | 文件上传 | `./uploads/` | `./uploads/` |
-| JWT 密钥 | 硬编码 `meishi-jwt-secret-key-2024-...` | 同左 |
+| JWT 密钥 | 硬编码 `delicious-jwt-secret-key-2024-...` | 同左 |
 | JWT 过期 | 7 天 (604800000ms) | 同左 |
 
 ---
@@ -447,7 +447,7 @@ Element Plus 组件内所有主色变量被全局覆盖，实现风格统一。
 
 ## 9. 总结
 
-**meishi** 是一个功能完整、结构清晰的全栈菜谱分享社区项目。后端采用经典的分层架构，前端使用现代 Vue 3 生态。风格统一的「桂林山水」主题是亮点。
+**delicious** 是一个功能完整、结构清晰的全栈菜谱分享社区项目。后端采用经典的分层架构，前端使用现代 Vue 3 生态。风格统一的「桂林山水」主题是亮点。
 
 **当前阶段评估：** 功能开发基本完成，处于「可运行但工程化不足」的状态。主要短板在安全配置硬编码、缺乏测试和 CI/CD、无版本控制。建议优先补齐安全配置和 Git 初始化，然后逐步完善工程化基础设施。
 

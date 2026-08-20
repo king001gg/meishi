@@ -1,7 +1,7 @@
--- 美食分享网站 数据库初始化脚本
+-- Delicious网站 数据库初始化脚本
 -- 创建数据库
-CREATE DATABASE IF NOT EXISTS meishi DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE meishi;
+CREATE DATABASE IF NOT EXISTS delicious DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE delicious;
 
 -- 用户表
 CREATE TABLE IF NOT EXISTS `user` (

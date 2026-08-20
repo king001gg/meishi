@@ -2,7 +2,7 @@
   <div class="auth-page">
     <div class="auth-card">
       <h2>注册</h2>
-      <p class="subtitle">创建你的美食分享账号</p>
+      <p class="subtitle">创建你的Delicious账号</p>
 
       <el-form
         ref="formRef"

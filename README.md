@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">🍜 美食分享</h1>
+  <h1 align="center">🍜 Delicious</h1>
   <p align="center"><strong>桂林山水主题 · 全栈菜谱分享社区</strong></p>
   <p align="center">
     <img src="https://img.shields.io/badge/Vue-3.4-4FC08D?logo=vue.js" alt="Vue">
@@ -15,7 +15,7 @@
 
 ## 📖 项目简介
 
-**美食分享**（meishi）是一个全栈美食菜谱分享社区网站。用户可以浏览、搜索、发布菜谱，进行点赞和收藏互动；后台管理员可以管理用户、菜谱、分类、食材等数据。
+**Delicious**（delicious）是一个全栈美食菜谱分享社区网站。用户可以浏览、搜索、发布菜谱，进行点赞和收藏互动；后台管理员可以管理用户、菜谱、分类、食材等数据。
 
 前端以「**桂林山水**」为主题视觉风格，融合桂林碧绿、梯田金、宣纸白等中国风色彩元素。
 
@@ -90,8 +90,8 @@
 ### 1. 克隆项目
 
 ```bash
-git clone git@github.com:king001gg/meishi.git
-cd meishi
+git clone git@github.com:king001gg/delicious.git
+cd delicious
 ```
 
 ### 2. 启动后端
@@ -108,7 +108,7 @@ mvnw.cmd spring-boot:run
 
 后端启动后：
 - API 地址：`http://localhost:8080`
-- H2 控制台：`http://localhost:8080/h2-console`（JDBC URL: `jdbc:h2:file:./data/meishi`）
+- H2 控制台：`http://localhost:8080/h2-console`（JDBC URL: `jdbc:h2:file:./data/delicious`）
 - 默认 profile：`dev`（H2 文件数据库，自动建表+种子数据）
 
 ### 3. 启动前端
@@ -136,9 +136,9 @@ npm run dev
 ## 📁 项目结构
 
 ```
-meishi/
+delicious/
 ├── backend/                           # Spring Boot 后端
-│   ├── src/main/java/com/meishi/
+│   ├── src/main/java/com/delicious/
 │   │   ├── MeishiApplication.java     # 启动入口
 │   │   ├── common/                    # Result / 异常处理 / 分页
 │   │   ├── config/                    # CORS / JWT / MyBatis-Plus 配置
@@ -219,7 +219,7 @@ meishi/
 | `--gl-bg-page` | `#F5F0E8` | 宣纸白 |
 | `--gl-ink` | `#2C3E4E` | 水墨灰 |
 
-Element Plus 组件全局覆盖，风格统一。
+Element Plus 组件全局覆盖，风格统一。 
 
 ---
 
@@ -227,7 +227,7 @@ Element Plus 组件全局覆盖，风格统一。
 
 ### 开发环境（dev）
 
-- 数据库：H2 文件存储（`backend/data/meishi.mv.db`）
+- 数据库：H2 文件存储（`backend/data/delicious.mv.db`）
 - 自动建表 + 种子数据
 - SQL 日志输出到控制台
 
