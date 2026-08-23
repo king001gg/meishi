@@ -16,7 +16,9 @@ backend/target/
 backend/data/
 
 # Uploaded files (local dev)
-backend/uploads/
+backend/uploads/*
+# 种子菜谱配图（纳入版本控制）
+!backend/uploads/seed-*.jpg
 
 # Logs
 *.log
